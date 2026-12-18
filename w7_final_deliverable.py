@@ -46,7 +46,3 @@ update_transform_log(df = df_clean, name = 'sold_and_listings_school_districts_v
 # %%
 df_clean.to_csv('sold_and_listings_view_cleaned.csv',index=False)
 
-# %% [markdown]
-# IQR filtering to key numeric fields (ClosePrice, LivingArea, DaysOnMarket). Add outlier flag columns rather than deleting records outright. Save both a full flagged dataset and a clean filtered dataset. Include a written comparison of dataset size and median values before and after filtering.
-
-
