@@ -84,6 +84,11 @@ result = gpd.sjoin(
     how="left",
     predicate="within"
 )
+from update_transform_log import update_transform_log
+
+update_transform_log(df = df_sold, name = 'sold_and_listings', action = 'concat & add metrics & add school districts', destination = 'sold_and_listings_school_districts_view.csv')
+
+result.to_csv(r'sold_and_listings_school_districts_view.csv', index=False)
 
 metrics = [
     "ClosePrice",
