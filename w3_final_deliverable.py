@@ -2,9 +2,15 @@ import pandas as pd
 from update_transform_log import update_transform_log
 
 print('Fetch Mortgage Data')
-#Downloaded Data via API, then saved as MORTGAGE30US.csv file
-url = r"MORTGAGE30US.csv"
-mortgage = pd.read_csv(url, parse_dates=['observation_date'])
+
+try:
+    url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US"
+    mortgage = pd.read_csv(url, parse_dates=['observation_date'])
+    mortgage.to_csv('MORTGAGE30US.csv', index=False)
+except:
+    url = r"MORTGAGE30US.csv"
+    mortgage = pd.read_csv(url, parse_dates=['observation_date'])
+
 mortgage.columns = ['date', 'rate_30yr_fixed']
 
 print('Extract Year and Month from date column')
